@@ -1,7 +1,13 @@
 package rpg;
 
+import rpg.modelo.Heroi;
+
 public class Main {
     public static void main(String[] args){
-        System.out.println("Bem vindo a Aldor");
+        Heroi arthur = new Heroi("Arthur");
+        Heroi elsa = new Heroi("Elsa");
+
+        System.out.println(arthur.getNome() + " " + arthur.getVida());
+        System.out.println(elsa.getNome() +  " " + elsa.getVida());
     }
 }
