@@ -1,19 +1,29 @@
 package rpg;
 
+import rpg.modelo.Goblin;
 import rpg.modelo.Heroi;
+import rpg.modelo.Orc;
+import rpg.modelo.Personagem;
 
 public class Main {
-    public static void main(String[] args){
-        Heroi arthur = new Heroi("Arthur");
-        Heroi elsa = new Heroi("Elsa");
+    public static void main(String[] args) {
 
-        while (elsa.estaVivo() && arthur.estaVivo()){
-            arthur.atacar(elsa);
-            arthur.curar(3);
-            elsa.atacar(arthur);
-            elsa.curar(2);
-            System.out.println(arthur.getNome() + arthur.getVida());
-            System.out.println(elsa.getNome() + elsa.getVida());
+        Personagem[] personagens = {
+                new Heroi("Arthur"),
+                new Orc("Zombod"),
+                new Goblin("Fynt"),
+        };
+
+        Personagem heroi = personagens[0];
+        heroi.atacar(personagens[1]);
+        System.out.println(personagens[1].getVida());
+
+        Personagem orc = personagens[1];
+        orc.atacar(personagens[0]);
+        System.out.println(personagens[0].getVida());
+
+        for(Personagem p : personagens){
+            System.out.println(p.grito());
         }
     }
 }
